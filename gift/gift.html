@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Guiann!</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background: linear-gradient(to bottom right,#a8d8ff,#e0f7ff); color:#1c1c1c; text-align:center; overflow-x:hidden;}
+
+    header {background-color:#0057b7; color:white; padding:20px 0; font-size:2em; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    footer {background-color:#0057b7; color:white; padding:15px 0; margin-top:30px; font-size:1em;}
+
+    .message-container {margin:40px auto; text-align:center;}
+    .teaser {display:flex; flex-direction:column; align-items:center; gap:15px;}
+    .teaser img {width:250px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+    .teaser button {background-color:#007bff; color:white; border:none; padding:10px 20px; margin:5px; border-radius:8px; cursor:pointer; transition:0.3s; font-size:1em;}
+    .teaser button:hover {background-color:#0056b3;}
+
+    .message {display:none; margin-top:30px; font-size:1.4em; max-width:800px; line-height:1.8; margin-left:auto; margin-right:auto; animation:fadeIn 1.5s ease forwards; background-color:#f0f8ff; border-radius:12px; padding:25px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    .gallery {display:flex; flex-wrap:wrap; justify-content:center; gap:15px; padding:20px;}
+    .gallery img {width:260px; height:350px; object-fit:cover; border-radius:10px; transition: transform 0.3s ease; box-shadow:0 4px 8px rgba(0,87,183,0.3);}
+    .gallery img:hover {transform:scale(1.05);}
+
+    /* Password Popup */
+    #passwordPopup {position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:9999; animation:fadeIn 0.6s ease forwards;}
+    .popup-box {background-color:white; padding:30px 40px; border-radius:15px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.2); animation:popIn 0.7s ease;}
+    .popup-box h2 {color:#0057b7; font-size:1.8em; margin-bottom:15px;}
+    .popup-box p {font-size:1em; color:#333; margin-bottom:20px;}
+    .popup-box input {padding:10px; width:80%; border-radius:8px; border:2px solid #a8d8ff; outline:none; text-align:center; font-size:1em; transition:0.3s;}
+    .popup-box input:focus {border-color:#0057b7;}
+    .popup-box button {background-color:#0057b7; color:white; border:none; padding:10px 25px; margin-top:15px; border-radius:10px; font-size:1em; cursor:pointer; transition:0.3s;}
+    .popup-box button:hover {background-color:#003d8f;}
+    .heart {color:#ff3366; font-size:1.5em;}
+
+    /* Memory Game Cards */
+    #memoryGame {display:grid; grid-template-columns: repeat(4, 120px); grid-gap:15px; justify-content:center; margin-top:20px;}
+    #memoryGame div {width:120px; height:120px; border-radius:12px; background-color:#3399ff; display:flex; justify-content:center; align-items:center; cursor:pointer; position:relative; transition:transform 0.3s;}
+    #memoryGame div img {width:100%; height:100%; border-radius:12px; display:none;}
+
+    /* Third Surprise Meme */
+    #memePopup {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,50,0.6); display:flex; justify-content:center; align-items:center; z-index:9999; display:none;}
+    #memePopup .popup-box {background:linear-gradient(to bottom right,#66b3ff,#3399ff); padding:30px 35px; border-radius:18px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.3); color:white; animation:bounceIn 0.6s;}
+    #memePopup img {width:300px; border-radius:12px; margin-bottom:15px;}
+    #memePopup button {background:#0057b7; color:white; border:none; padding:10px 25px; border-radius:10px; cursor:pointer; font-size:1em;}
+
+    /* Confetti */
+    .confetti {position:absolute; width:10px; height:10px; background: #fff; top:0; left:0; opacity:0.7; border-radius:50%; animation:fall 3s linear infinite;}
+    @keyframes fall {0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(600px) rotate(360deg);}}
+
+    /* Animations */
+    @keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+    @keyframes popIn {0% {transform:scale(0.7); opacity:0;} 100% {transform:scale(1); opacity:1;}}
+    @keyframes bounceIn {0% {transform:scale(0.5);}50% {transform:scale(1.2);}70% {transform:scale(0.9);}100% {transform:scale(1);}}
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="audio/birthdaysegs.mp4" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" style="position:fixed; bottom:20px; right:20px; background:#0057b7; color:white; padding:10px 15px; border:none; border-radius:10px; cursor:pointer; font-size:1em;">Pause Music 💙</button>
+
+  <!-- Password Popup -->
+  <div id="passwordPopup">
+    <div class="popup-box">
+      <h2>💙 Hi Baby! 💙</h2>
+      <p>Enter the secret password (your birthday) <span class="heart">💖</span></p>
+      <input type="password" id="passwordInput" placeholder="MMDDYY" />
+      <br>
+      <button id="submitPassword">Open 💙</button>
+      <p id="errorMsg" style="color:red; display:none; margin-top:10px;">Wrong password 😜 Try again!</p>
+    </div>
+  </div>
+
+  <header>💙 Happy Birthday, Guiann! 🎂</header>
+
+  <!-- First Surprise Message -->
+  <section class="message-container">
+    <div class="teaser" id="teaser">
+      <img src="img/meme2.jpg" alt="Funny Meme Asking to Open">
+      <p>Would you like to open your birthday message, baby? 🎁</p>
+      <div>
+        <button id="yesBtn">Yes 💙</button>
+        <button id="noBtn">No 😜</button>
+      </div>
+    </div>
+    <div class="message" id="message">
+      <p>💙 Surprise, my love! 💙<br><br>
+      Happy Birthday, my love <strong>Guiann</strong>! 🎉  
+      You’re the best thing that ever happened to me, and I’m so lucky to have you in my life.  
+      Thank you for always making me smile, for being my peace, and for loving me the way you do. 💞  
+      I hope your day is filled with joy, laughter, and everything blue that you love 💫  
+      You deserve all the happiness in the world — and I’ll always be here to give it to you.
+      More foodtrips with u babyyy ILOVEYOUSOMUCHHHHHHHH 💋  
+      <br><br>— your gf, <strong>Haylie 💙</strong></p>
+    </div>
+  </section>
+
+  <!-- Memory Card Game -->
+  <section class="surprise-container" style="margin-top:50px;">
+    <h2>🧩 Memory Card Game 🧩</h2>
+    <p>Match the pairs of your childhood pics 💙</p>
+    <div id="memoryGame"></div>
+    <p>Matched Pairs: <span id="pairs">0</span>/8</p>
+  </section>
+
+  <!-- Third Surprise Meme -->
+  <section class="surprise-container" style="margin-top:50px;">
+    <h2>🎉 Another Surprise! 🎉</h2>
+    <p>Click below to see a special gift! 😏</p>
+    <button id="memeBtn" style="background:#3399ff; color:white; border:none; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:1.1em;">Show Me 💙</button>
+    <div id="memePopup">
+      <div class="popup-box">
+        <div id="confettiContainer"></div>
+        <img src="img/meme3.jpg" alt="Birthday Meme">
+        <h2>Bente dos ka na 🎉💙</h2>
+        <button id="closeMeme">Close 💙</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section>
+    <h2>📸 Memories With You</h2>
+    <div class="gallery">
+      <img src="img/pic1.jpg" alt="Photo 1">
+      <img src="img/pic2.jpg" alt="Photo 2">
+      <img src="img/pic3.jpg" alt="Photo 3">
+      <img src="img/pic4.jpg" alt="Photo 4">
+      <img src="img/pic5.jpg" alt="Photo 5">
+      <img src="img/pic6.jpg" alt="Photo 6">
+      <img src="img/pic7.jpg" alt="Photo 7">
+      <img src="img/pic8.jpg" alt="Photo 8">
+    </div>
+  </section>
+
+  <footer>Made with 💙 by your gf, Haylie.</footer>
+
+  <script>
+    // Music Toggle
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggle');
+    toggleBtn.addEventListener('click', () => {
+      if(music.paused){ music.play(); toggleBtn.textContent="Pause Music 💙"; }
+      else { music.pause(); toggleBtn.textContent="Play Music 💙"; }
+    });
+
+    // Password Popup
+    const correctPassword="110903";
+    const popup=document.getElementById("passwordPopup");
+    const input=document.getElementById("passwordInput");
+    const submitBtn=document.getElementById("submitPassword");
+    const errorMsg=document.getElementById("errorMsg");
+    submitBtn.addEventListener("click", ()=>{if(input.value===correctPassword) popup.style.display="none"; else {errorMsg.style.display="block"; input.value="";}});
+    input.addEventListener("keypress", e=>{if(e.key==="Enter") submitBtn.click();});
+
+    // First Surprise
+    const yesBtn=document.getElementById("yesBtn");
+    const noBtn=document.getElementById("noBtn");
+    const teaser=document.getElementById("teaser");
+    const message=document.getElementById("message");
+    let clickCount=0;
+    yesBtn.addEventListener("click", ()=>{teaser.style.display="none"; message.style.display="block";});
+    noBtn.addEventListener("click", ()=>{const messages=["Please? 🥺","Pretty please? 😢","C’mon baby 😘","You sure? 😏","Love Please! 🙁","Just click yes 💙"]; noBtn.textContent=messages[clickCount%messages.length]; clickCount++;});
+
+    // Memory Card Game
+    const memoryGame=document.getElementById("memoryGame");
+    const pairsDisplay=document.getElementById("pairs");
+    const images=['img/baby1.jpg','img/baby2.jpg','img/baby3.jpg','img/baby4.jpg','img/mybaby1.jpg','img/mybaby2.jpg','img/mybaby3.jpg','img/mybaby4.jpg'];
+    let cards=[...images,...images]; cards.sort(()=>0.5-Math.random());
+    let firstCard=null, secondCard=null, lockBoard=false, matchedPairs=0;
+    cards.forEach(src=>{const card=document.createElement('div'); const img=document.createElement('img'); img.src=src; card.appendChild(img); card.dataset.flipped='false'; card.addEventListener('click', ()=>{
+      if(lockBoard || card.dataset.flipped==='true') return; img.style.display='block'; card.dataset.flipped='true';
+      if(!firstCard){firstCard=card;} else {secondCard=card; lockBoard=true;
+        if(firstCard.children[0].src===secondCard.children[0].src){matchedPairs++; pairsDisplay.textContent=matchedPairs; firstCard=null; secondCard=null; lockBoard=false; if(matchedPairs===8) alert('🎉 Yay! You matched all the pairs, baby! 💙');}
+        else{setTimeout(()=>{firstCard.children[0].style.display='none'; secondCard.children[0].style.display='none'; firstCard.dataset.flipped='false'; secondCard.dataset.flipped='false'; firstCard=null; secondCard=null; lockBoard=false;},1000);}
+      }
+    }); memoryGame.appendChild(card);});
+
+    // Third Surprise Meme
+    const memeBtn=document.getElementById("memeBtn");
+    const memePopup=document.getElementById("memePopup");
+    const closeMeme=document.getElementById("closeMeme");
+    const confettiContainer=document.getElementById("confettiContainer");
+    function createConfetti(){for(let i=0;i<30;i++){const c=document.createElement('div'); c.classList.add('confetti'); c.style.left=Math.random()*90+'%'; c.style.background=`hsl(${Math.random()*360}, 70%, 70%)`; c.style.animationDuration=2+Math.random()*2+'s'; confettiContainer.appendChild(c);}}
+    function clearConfetti(){confettiContainer.innerHTML='';}
+    memeBtn.addEventListener("click", ()=>{memePopup.style.display="flex"; createConfetti();});
+    closeMeme.addEventListener("click", ()=>{memePopup.style.display="none"; clearConfetti();});
+  </script>
+</body>
+</html>
